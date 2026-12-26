@@ -4,11 +4,14 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 const STUDIO_EMAIL = "hello@stillten.com";
+const FALLBACK_POSTER = "/images/backyard-dusk.jpg";
 
 export function StillTenStage() {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [copied, setCopied] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
+  const [videoFailed, setVideoFailed] = useState(false);
 
   useEffect(() => {
     const node = stageRef.current;
@@ -19,9 +22,9 @@ export function StillTenStage() {
     ).matches;
     if (prefersReducedMotion) return;
 
-    // Resting glow sits naturally over Frame #10 on the right third
-    const target = { mx: 73, my: 48, px: 0, py: 0 };
-    const current = { mx: 73, my: 48, px: 0, py: 0 };
+    // Soft resting dusk glow centered gently behind the title
+    const target = { mx: 50, my: 46, px: 0, py: 0 };
+    const current = { mx: 50, my: 46, px: 0, py: 0 };
     let rafId = 0;
 
     const applyVars = () => {
@@ -32,7 +35,7 @@ export function StillTenStage() {
     };
 
     const tick = () => {
-      const ease = 0.065;
+      const ease = 0.06;
       current.mx += (target.mx - current.mx) * ease;
       current.my += (target.my - current.my) * ease;
       current.px += (target.px - current.px) * ease;
@@ -47,13 +50,13 @@ export function StillTenStage() {
       const ny = event.clientY / window.innerHeight;
       target.mx = nx * 100;
       target.my = ny * 100;
-      target.px = (0.5 - nx) * 18;
-      target.py = (0.5 - ny) * 12;
+      target.px = (0.5 - nx) * 14;
+      target.py = (0.5 - ny) * 10;
     };
 
     const handlePointerLeave = () => {
-      target.mx = 73;
-      target.my = 48;
+      target.mx = 50;
+      target.my = 46;
       target.px = 0;
       target.py = 0;
     };
@@ -108,67 +111,108 @@ export function StillTenStage() {
       id="stillten-stage"
       className="relative min-h-[100svh] md:h-[100svh] md:overflow-hidden bg-[#0A0A0B] text-[#F2EEE6] flex flex-col justify-between"
     >
-      {/* Atmospheric 35mm contact sheet backdrop with gentle cursor parallax */}
+      {/* Dual-mode atmospheric backdrop: drop-in /bg-loop.mp4 + animated MiniDV dusk fallback */}
       <div
         className="absolute inset-0 overflow-hidden pointer-events-none"
         aria-hidden="true"
       >
         <div className="parallax-backdrop absolute inset-0">
-          <Image
-            src="/images/still-ten-contact-sheet.jpg"
-            alt=""
-            fill
-            preload
-            fetchPriority="high"
-            sizes="100vw"
-            className="object-cover object-[76%_50%] md:object-[72%_50%] opacity-52 sm:opacity-68 md:opacity-78"
-          />
+          {/* Animated handheld MiniDV fallback layer */}
+          <div className="camcorder-drift absolute inset-[-4%]">
+            <Image
+              src={FALLBACK_POSTER}
+              alt=""
+              fill
+              preload
+              fetchPriority="high"
+              sizes="100vw"
+              className="object-cover object-center blur-[1.2px] saturate-[0.94] contrast-[1.03]"
+            />
+            {/* Barely perceptible chromatic aberration optical fringes */}
+            <Image
+              src={FALLBACK_POSTER}
+              alt=""
+              fill
+              sizes="100vw"
+              className="ca-red object-cover object-center"
+            />
+            <Image
+              src={FALLBACK_POSTER}
+              alt=""
+              fill
+              sizes="100vw"
+              className="ca-cyan object-cover object-center"
+            />
+          </div>
+
+          {/* Drop-in real footage loop (place file at public/bg-loop.mp4) */}
+          {!videoFailed && (
+            <video
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="metadata"
+              poster={FALLBACK_POSTER}
+              onCanPlay={() => setVideoReady(true)}
+              onError={() => setVideoFailed(true)}
+              className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-1000 ${
+                videoReady ? "opacity-100" : "opacity-0"
+              }`}
+            >
+              <source
+                src="/bg-loop.mp4"
+                type="video/mp4"
+                onError={() => setVideoFailed(true)}
+              />
+            </video>
+          )}
         </div>
 
-        {/* Multi-directional obsidian scrims preserving deep #0A0A0B negative space on the left & center */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0A0A0B] via-[#0A0A0B]/74 md:via-[#0A0A0B]/60 to-[#0A0A0B]/18" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0B] via-[#0A0A0B]/12 to-[#0A0A0B]/62" />
-        <div className="absolute inset-0 cinema-vignette" />
-        <div className="absolute inset-0 tungsten-spotlight" />
+        {/* Analog MiniDV scanlines + soft obsidian scrim keeping type razor-sharp */}
+        <div className="minidv-scanlines absolute inset-0" />
+        <div className="absolute inset-0 bg-[rgba(10,10,11,0.58)]" />
+        <div className="cinema-vignette absolute inset-0" />
+        <div className="tungsten-spotlight absolute inset-0" />
       </div>
 
       {/* Top-left monospace frame marker */}
       <header className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-10 md:px-14 pt-7 sm:pt-9">
-        <div className="reveal-soft inline-flex items-center gap-3 text-[10.5px] sm:text-[11px] font-mono tracking-[0.28em] uppercase text-[#9E988E]">
+        <div className="reveal-soft inline-flex items-center gap-3 text-[10.5px] sm:text-[11px] font-mono tracking-[0.28em] uppercase text-[#C8C3B9]/85">
           <span aria-hidden="true" className="h-px w-4 bg-[#C8A26A]/85" />
           <span>NY — STILL TEN</span>
         </div>
       </header>
 
-      {/* Centerpiece */}
-      <main className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-10 md:px-14 my-auto py-12">
-        <div className="max-w-2xl">
-          <h1 className="reveal-soft reveal-delay-1 font-condensed uppercase text-[clamp(2.9rem,6.6vw,5.25rem)] leading-[0.94] tracking-[0.26em] font-medium text-[#F2EEE6]">
+      {/* Centered centerpiece */}
+      <main className="relative z-10 flex-1 w-full max-w-7xl mx-auto px-6 sm:px-10 md:px-14 flex items-center justify-center py-10">
+        <div className="max-w-2xl mx-auto text-center flex flex-col items-center">
+          <h1 className="reveal-soft reveal-delay-1 font-condensed uppercase text-[clamp(3rem,6.8vw,5.4rem)] leading-[0.94] tracking-[0.28em] pl-[0.28em] font-medium text-[#F2EEE6]">
             Still Ten
           </h1>
 
           <div
             aria-hidden="true"
-            className="reveal-soft reveal-delay-2 mt-7 sm:mt-8 h-px w-12 bg-[#C8A26A]/70"
+            className="reveal-soft reveal-delay-2 mt-7 sm:mt-8 h-px w-12 bg-[#C8A26A]/75"
           />
 
           <p className="reveal-soft reveal-delay-2 mt-7 sm:mt-8 font-serif text-[clamp(1.85rem,3.6vw,3.15rem)] leading-[1.12] tracking-[-0.015em] font-light text-[#F2EEE6]">
             Backing the next frontier of theatrical talent.
           </p>
 
-          <p className="reveal-soft reveal-delay-3 mt-4 sm:mt-5 text-[14.5px] sm:text-[16px] leading-relaxed tracking-[0.02em] text-[#9E988E] font-light">
+          <p className="reveal-soft reveal-delay-3 mt-4 sm:mt-5 text-[14.5px] sm:text-[16px] leading-relaxed tracking-[0.02em] text-[#C8C3B9] font-light">
             Independent film studio &amp; financier. New York.
           </p>
 
           {/* Single understated contact action: mailto + subtle click-to-copy */}
-          <div className="reveal-soft reveal-delay-4 mt-9 sm:mt-11 inline-flex items-center gap-3.5 sm:gap-4">
+          <div className="reveal-soft reveal-delay-4 mt-9 sm:mt-11 inline-flex items-center justify-center gap-3.5 sm:gap-4">
             <a
               id="contact-email-link"
               href={`mailto:${STUDIO_EMAIL}`}
               onClick={() => {
                 void copyEmailToClipboard();
               }}
-              className="group inline-flex items-center gap-2 font-mono text-[13px] sm:text-[13.5px] tracking-[0.12em] text-[#F2EEE6] border-b border-[#F2EEE6]/30 hover:border-[#C8A26A] pb-1 transition-colors duration-300"
+              className="group inline-flex items-center gap-2 font-mono text-[13px] sm:text-[13.5px] tracking-[0.12em] text-[#F2EEE6] border-b border-[#F2EEE6]/35 hover:border-[#C8A26A] pb-1 transition-colors duration-300"
             >
               <span>{STUDIO_EMAIL}</span>
               <span
@@ -181,7 +225,7 @@ export function StillTenStage() {
 
             <span
               aria-hidden="true"
-              className="h-3.5 w-px bg-[#F2EEE6]/16"
+              className="h-3.5 w-px bg-[#F2EEE6]/20"
             />
 
             <button
@@ -194,7 +238,7 @@ export function StillTenStage() {
               className={`cursor-pointer font-mono text-[10.5px] tracking-[0.22em] uppercase transition-colors duration-200 ${
                 copied
                   ? "text-[#C8A26A]"
-                  : "text-[#6F6B64] hover:text-[#F2EEE6]"
+                  : "text-[#A6A198] hover:text-[#F2EEE6]"
               }`}
             >
               <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
@@ -203,10 +247,10 @@ export function StillTenStage() {
         </div>
       </main>
 
-      {/* Whisper-quiet single-line movie-poster billing-block footer */}
+      {/* Whisper-quiet centered single-line movie-poster billing-block footer */}
       <footer className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-10 md:px-14 pb-6 sm:pb-8">
-        <div className="border-t border-[#F2EEE6]/8 pt-5 flex items-center justify-between">
-          <p className="font-condensed uppercase text-[9.5px] sm:text-[11.5px] tracking-[0.095em] sm:tracking-[0.28em] text-[#6F6B64] whitespace-nowrap">
+        <div className="border-t border-[#F2EEE6]/10 pt-5 flex items-center justify-center">
+          <p className="font-condensed uppercase text-[9.5px] sm:text-[11.5px] tracking-[0.095em] sm:tracking-[0.28em] text-[#8A857C] whitespace-nowrap">
             © 2026 STILL TEN — ALL RIGHTS RESERVED — NEW YORK, NY
           </p>
         </div>

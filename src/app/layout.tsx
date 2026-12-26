@@ -51,10 +51,10 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/still-ten-contact-sheet.jpg",
+        url: "/images/backyard-dusk.jpg",
         width: 1408,
         height: 768,
-        alt: "Vintage 35mm film strip resting on a dark light table with frame 10 illuminated in warm amber tungsten",
+        alt: "Soft out-of-focus suburban Long Island backyard at dusk in warm MiniDV light",
       },
     ],
   },
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
     title: "Still Ten — Independent Film Studio & Financier",
     description:
       "Backing the next frontier of theatrical talent. Independent film studio & financier. New York.",
-    images: ["/images/still-ten-contact-sheet.jpg"],
+    images: ["/images/backyard-dusk.jpg"],
   },
 };
 
