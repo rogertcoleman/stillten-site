@@ -1,122 +1,148 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-cinema: #0a0a0b;
-  --color-bone: #f2eee6;
-  --color-ash: #c8c3b9;
-  --color-slate-muted: #8a857c;
-  --color-amber-film: #c8a26a;
+  --color-cinema: #15110b;
+  --color-bone: #faf6ee;
+  --color-ash: #f6f0e4;
+  --color-amber-film: #f2d399;
 
   --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   --font-condensed: var(--font-barlow-condensed), "Barlow Condensed", "Arial Narrow", sans-serif;
   --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-ibm-mono), "IBM Plex Mono", ui-monospace, monospace;
+  --font-camcorder: var(--font-camcorder), "VT323", ui-monospace, monospace;
 }
 
 @layer base {
   html,
   body {
-    background-color: #0a0a0b;
-    color: #f2eee6;
+    background-color: #15110b;
+    color: #faf6ee;
   }
 
   :focus-visible {
-    outline: 1px solid #c8a26a;
+    outline: 1px solid #f2d399;
     outline-offset: 3px;
   }
 }
 
-/* Fixed authentic 35mm / MiniDV grain texture */
+/* Fixed subtle film grain texture */
 .film-grain {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 50;
-  opacity: 0.06;
+  opacity: 0.055;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.84' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
   background-repeat: repeat;
   background-size: 220px 220px;
 }
 
-/* Faint MiniDV interlaced scanlines */
+/* Subtle CRT-style MiniDV scanlines */
 .minidv-scanlines {
   background-image: repeating-linear-gradient(
     to bottom,
     transparent 0px,
     transparent 2px,
-    rgba(0, 0, 0, 0.22) 3px,
-    rgba(0, 0, 0, 0.22) 4px
+    rgba(20, 14, 8, 0.16) 3px,
+    rgba(20, 14, 8, 0.16) 4px
   );
-  opacity: 0.24;
+  opacity: 0.22;
 }
 
-/* Subtle cinema black vignette framing */
-.cinema-vignette {
+/* Gentle ~35% warm vignette overlay preserving sunlit warmth while keeping text crisp */
+.warm-vignette {
   background: radial-gradient(
-    ellipse 86% 80% at 50% 48%,
-    rgba(10, 10, 11, 0) 0%,
-    rgba(10, 10, 11, 0.34) 64%,
-    rgba(10, 10, 11, 0.86) 100%
+    ellipse 84% 78% at 50% 48%,
+    rgba(26, 18, 10, 0.27) 0%,
+    rgba(20, 14, 8, 0.36) 58%,
+    rgba(12, 9, 6, 0.56) 100%
   );
 }
 
-/* Soft cursor-reactive warm dusk glow */
-.tungsten-spotlight {
+/* Soft cursor-reactive warm golden sunlight glow */
+.warm-sun-glow {
   background: radial-gradient(
-    540px circle at var(--mx, 50%) var(--my, 46%),
-    rgba(214, 174, 118, 0.09) 0%,
-    rgba(200, 162, 106, 0.03) 38%,
-    rgba(10, 10, 11, 0) 74%
+    560px circle at var(--mx, 50%) var(--my, 46%),
+    rgba(255, 224, 166, 0.12) 0%,
+    rgba(242, 201, 130, 0.04) 40%,
+    rgba(26, 18, 10, 0) 74%
   );
+}
+
+/* Optical text shadows for crisp legibility over bright sunlit foliage */
+.cinema-text-shadow {
+  text-shadow:
+    0 2px 22px rgba(16, 11, 5, 0.54),
+    0 1px 4px rgba(16, 11, 5, 0.44);
+}
+
+.hud-text-shadow {
+  text-shadow: 0 1px 6px rgba(14, 10, 5, 0.65);
 }
 
 /* Gentle optical parallax layer */
 .parallax-backdrop {
-  transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1.035);
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1.03);
   will-change: transform;
 }
 
-/* Slow handheld MiniDV camcorder drift */
+/* Gentle floating handheld camcorder drift */
 @keyframes camcorderDrift {
   0% {
-    transform: translate3d(-0.6%, 0.4%, 0) scale(1.07) rotate(-0.18deg);
+    transform: translate3d(-0.6%, 0.4%, 0) scale(1.06) rotate(-0.18deg);
   }
   25% {
-    transform: translate3d(1.1%, -0.7%, 0) scale(1.105) rotate(0.28deg);
+    transform: translate3d(1.2%, -0.7%, 0) scale(1.095) rotate(0.28deg);
   }
   50% {
-    transform: translate3d(0.4%, 0.9%, 0) scale(1.085) rotate(-0.32deg);
+    transform: translate3d(0.4%, 0.9%, 0) scale(1.075) rotate(-0.32deg);
   }
   75% {
-    transform: translate3d(-1.3%, -0.5%, 0) scale(1.11) rotate(0.2deg);
+    transform: translate3d(-1.3%, -0.5%, 0) scale(1.1) rotate(0.22deg);
   }
   100% {
-    transform: translate3d(-0.6%, 0.4%, 0) scale(1.07) rotate(-0.18deg);
+    transform: translate3d(-0.6%, 0.4%, 0) scale(1.06) rotate(-0.18deg);
   }
 }
 
 .camcorder-drift {
-  animation: camcorderDrift 26s ease-in-out infinite;
+  animation: camcorderDrift 24s ease-in-out infinite;
   will-change: transform;
 }
 
-/* Barely perceptible MiniDV optical chromatic aberration fringes */
-.ca-red {
-  transform: translate3d(1.5px, -0.4px, 0);
-  filter: blur(1.4px) sepia(0.35) hue-rotate(-32deg) saturate(1.45);
+/* Subtle warm chromatic aberration optical fringes */
+.ca-warm {
+  transform: translate3d(1.6px, -0.5px, 0);
+  filter: blur(1.2px) sepia(0.4) hue-rotate(-26deg) saturate(1.5);
   mix-blend-mode: screen;
-  opacity: 0.1;
+  opacity: 0.12;
 }
 
-.ca-cyan {
-  transform: translate3d(-1.5px, 0.4px, 0);
-  filter: blur(1.4px) sepia(0.35) hue-rotate(155deg) saturate(1.3);
+.ca-cool {
+  transform: translate3d(-1.6px, 0.5px, 0);
+  filter: blur(1.2px) sepia(0.32) hue-rotate(155deg) saturate(1.25);
   mix-blend-mode: screen;
   opacity: 0.08;
 }
 
-/* Subtle cinema reveal */
+/* Classic blinking MiniDV REC indicator */
+@keyframes recBlink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.rec-dot {
+  animation: recBlink 1.6s steps(2, start) infinite;
+}
+
+/* Subtle entrance reveal */
 @keyframes fadeUpSoft {
   from {
     opacity: 0;
@@ -150,6 +176,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .camcorder-drift,
+  .rec-dot,
   .reveal-soft,
   .reveal-delay-1,
   .reveal-delay-2,

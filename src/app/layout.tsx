@@ -4,6 +4,7 @@ import {
   Barlow_Condensed,
   Inter,
   IBM_Plex_Mono,
+  VT323,
 } from "next/font/google";
 import "./globals.css";
 
@@ -36,6 +37,13 @@ const ibmPlexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
+const vt323 = VT323({
+  variable: "--font-camcorder",
+  subsets: ["latin"],
+  weight: ["400"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://stillten.com"),
   title: "Still Ten — Independent Film Studio & Financier",
@@ -51,10 +59,10 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/backyard-dusk.jpg",
+        url: "/images/camcorder-backyard.jpg",
         width: 1408,
         height: 768,
-        alt: "Soft out-of-focus suburban Long Island backyard at dusk in warm MiniDV light",
+        alt: "Sunny golden-hour suburban backyard viewed through a nostalgic 2000s MiniDV camcorder viewfinder",
       },
     ],
   },
@@ -63,7 +71,7 @@ export const metadata: Metadata = {
     title: "Still Ten — Independent Film Studio & Financier",
     description:
       "Backing the next frontier of theatrical talent. Independent film studio & financier. New York.",
-    images: ["/images/backyard-dusk.jpg"],
+    images: ["/images/camcorder-backyard.jpg"],
   },
 };
 
@@ -71,9 +79,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`dark ${cormorantGaramond.variable} ${barlowCondensed.variable} ${inter.variable} ${ibmPlexMono.variable}`}
+      className={`dark ${cormorantGaramond.variable} ${barlowCondensed.variable} ${inter.variable} ${ibmPlexMono.variable} ${vt323.variable}`}
     >
-      <body className="min-h-screen bg-[#0A0A0B] text-[#F2EEE6] font-sans antialiased overflow-x-hidden selection:bg-[#C8A26A]/25 selection:text-[#F2EEE6]">
+      <body className="min-h-screen bg-[#15110B] text-[#FAF6EE] font-sans antialiased overflow-x-hidden selection:bg-[#F2D399]/35 selection:text-[#FAF6EE]">
         {children}
       </body>
     </html>
