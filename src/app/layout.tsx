@@ -19,13 +19,12 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://stillten.com"),
-  title: "Still Ten — New York",
-  description:
-    "Making theatrical films with the next generation of filmmakers. Backing the dream that started at ten.",
+  title: "Still Ten",
+  description: "Making theatrical films with the next generation of filmmakers.",
   openGraph: {
-    title: "Still Ten — New York",
+    title: "Still Ten",
     description:
-      "Making theatrical films with the next generation of filmmakers. Backing the dream that started at ten.",
+      "Making theatrical films with the next generation of filmmakers.",
     url: "https://stillten.com",
     siteName: "Still Ten",
     locale: "en_US",
@@ -33,9 +32,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "Still Ten — New York",
+    title: "Still Ten",
     description:
-      "Making theatrical films with the next generation of filmmakers. Backing the dream that started at ten.",
+      "Making theatrical films with the next generation of filmmakers.",
   },
 };
 
