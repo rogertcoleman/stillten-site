@@ -26,20 +26,27 @@
   }
 }
 
+/* Direct MiniDV optical softening on live video loop */
+.minidv-video {
+  filter: blur(2.5px) contrast(0.92) saturate(0.88) brightness(0.82);
+  transform: scale(1.06);
+  will-change: transform;
+}
+
 /* Fixed subtle film grain texture */
 .film-grain {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 50;
-  opacity: 0.055;
+  opacity: 0.05;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.84' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
   background-repeat: repeat;
   background-size: 220px 220px;
 }
 
-/* Subtle CRT-style MiniDV scanlines */
+/* Light CRT-style MiniDV scanlines */
 .minidv-scanlines {
   background-image: repeating-linear-gradient(
     to bottom,
@@ -48,16 +55,16 @@
     rgba(20, 14, 8, 0.16) 3px,
     rgba(20, 14, 8, 0.16) 4px
   );
-  opacity: 0.22;
+  opacity: 0.14;
 }
 
-/* Gentle ~35% warm vignette overlay preserving sunlit warmth while keeping text crisp */
-.warm-vignette {
+/* Gentle obsidian wash (0.35 center to 0.48 edges, <= 0.50 max) */
+.obsidian-wash {
   background: radial-gradient(
-    ellipse 84% 78% at 50% 48%,
-    rgba(26, 18, 10, 0.27) 0%,
-    rgba(20, 14, 8, 0.36) 58%,
-    rgba(12, 9, 6, 0.56) 100%
+    ellipse 85% 80% at 50% 48%,
+    rgba(10, 10, 11, 0.35) 0%,
+    rgba(10, 10, 11, 0.4) 58%,
+    rgba(10, 10, 11, 0.48) 100%
   );
 }
 

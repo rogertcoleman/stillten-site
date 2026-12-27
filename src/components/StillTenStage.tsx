@@ -5,13 +5,34 @@ import { useEffect, useRef, useState } from "react";
 
 const STUDIO_EMAIL = "hello@stillten.com";
 const FALLBACK_POSTER = "/images/camcorder-backyard.jpg";
+const LOOP_VIDEO = "/images/bg-loop.mp4";
 
 export function StillTenStage() {
   const stageRef = useRef<HTMLDivElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
   const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [copied, setCopied] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || videoFailed) return;
+
+    video.muted = true;
+    video.defaultMuted = true;
+
+    if (video.readyState >= 2) {
+      Promise.resolve().then(() => setVideoReady(true));
+    }
+
+    const playPromise = video.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {
+        // Autoplay fallback handled gracefully by poster/fallback still
+      });
+    }
+  }, [videoFailed]);
 
   useEffect(() => {
     const node = stageRef.current;
@@ -111,7 +132,7 @@ export function StillTenStage() {
       id="stillten-stage"
       className="relative min-h-[100svh] md:h-[100svh] md:overflow-hidden bg-[#15110B] text-[#FAF6EE] flex flex-col justify-between"
     >
-      {/* 2000s MiniDV camcorder viewfinder backdrop: drop-in /bg-loop.mp4 + warm animated backyard fallback */}
+      {/* 2000s MiniDV camcorder viewfinder backdrop: live /images/bg-loop.mp4 + warm fallback still */}
       <div
         className="absolute inset-0 overflow-hidden pointer-events-none"
         aria-hidden="true"
@@ -145,23 +166,27 @@ export function StillTenStage() {
             />
           </div>
 
-          {/* Drop-in real footage loop (place file at public/bg-loop.mp4) */}
+          {/* Live looping silent video (public/images/bg-loop.mp4) */}
           {!videoFailed && (
             <video
+              ref={videoRef}
+              id="bg-loop-video"
               autoPlay
               loop
               muted
               playsInline
-              preload="metadata"
+              preload="auto"
               poster={FALLBACK_POSTER}
+              onLoadedData={() => setVideoReady(true)}
               onCanPlay={() => setVideoReady(true)}
+              onPlaying={() => setVideoReady(true)}
               onError={() => setVideoFailed(true)}
-              className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-1000 ${
+              className={`minidv-video absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ${
                 videoReady ? "opacity-100" : "opacity-0"
               }`}
             >
               <source
-                src="/bg-loop.mp4"
+                src={LOOP_VIDEO}
                 type="video/mp4"
                 onError={() => setVideoFailed(true)}
               />
@@ -169,9 +194,9 @@ export function StillTenStage() {
           )}
         </div>
 
-        {/* CRT-style scanlines + gentle ~35% warm vignette + subtle cursor sun glow */}
+        {/* Light CRT-style scanlines + gentle obsidian wash (0.35-0.48) + cursor sun glow */}
         <div className="minidv-scanlines absolute inset-0" />
-        <div className="warm-vignette absolute inset-0" />
+        <div className="obsidian-wash absolute inset-0" />
         <div className="warm-sun-glow absolute inset-0" />
       </div>
 
