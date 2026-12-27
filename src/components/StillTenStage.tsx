@@ -86,8 +86,8 @@ export function StillTenStage() {
               Backing the dream that started at ten.
             </p>
             <p className="mt-7 sm:mt-9 max-w-[540px] font-sans font-normal text-[14px] sm:text-[15px] leading-[1.6] text-[#EFECE6]/48 text-pretty">
-              Equity-first, operator-led financing built on direct filmmaker
-              alignment and shared upside with talent and crew.
+              Rethinking the studio model around the filmmakers and crews behind
+              the work.
             </p>
           </div>
         </main>
