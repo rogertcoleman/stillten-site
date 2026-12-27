@@ -77,10 +77,15 @@ export function StillTenStage() {
         </header>
 
         {/* Main band — asymmetric lower-left editorial anchor */}
-        <main className="flex-1 flex flex-col justify-end pb-14 pt-24 sm:pb-20 sm:pt-28 md:pb-[16vh] md:pt-24">
-          <h1 className="font-serif font-normal text-[clamp(2.25rem,5vw,4.15rem)] leading-[1.18] tracking-[-0.015em] text-[#EFECE6] max-w-[15ch] sm:max-w-[16ch]">
-            Backing the next frontier of theatrical talent.
-          </h1>
+        <main className="flex-1 flex flex-col justify-end pb-14 pt-24 sm:pb-20 sm:pt-28 md:pb-[15vh] md:pt-24">
+          <div className="max-w-[680px]">
+            <h1 className="font-serif font-normal text-[clamp(2rem,4.2vw,3.55rem)] leading-[1.16] tracking-[-0.015em] text-[#EFECE6] text-balance">
+              Making theatrical films with the next generation of filmmakers.
+            </h1>
+            <p className="mt-5 sm:mt-6 font-serif font-normal text-[clamp(1.3rem,2.35vw,1.95rem)] leading-[1.3] tracking-[-0.01em] text-[#EFECE6]/60 text-balance">
+              Backing the dream that started at ten.
+            </p>
+          </div>
         </main>
 
         {/* Single muted rule & bottom bar */}
