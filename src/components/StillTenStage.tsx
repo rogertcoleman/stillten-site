@@ -77,17 +77,13 @@ export function StillTenStage() {
         </header>
 
         {/* Main band — asymmetric lower-left editorial anchor */}
-        <main className="flex-1 flex flex-col justify-end pb-12 pt-20 sm:pb-16 sm:pt-24 md:pb-[13vh] md:pt-20">
-          <div className="max-w-[680px]">
-            <h1 className="font-serif font-normal text-[clamp(2rem,4.2vw,3.55rem)] leading-[1.16] tracking-[-0.015em] text-[#EFECE6] text-balance">
-              Making theatrical films with the next generation of filmmakers.
-            </h1>
-            <p className="mt-5 sm:mt-6 font-serif font-normal text-[clamp(1.3rem,2.35vw,1.95rem)] leading-[1.3] tracking-[-0.01em] text-[#EFECE6]/60 text-balance">
+        <main className="flex-1 flex flex-col justify-end pb-14 pt-24 sm:pb-20 sm:pt-28 md:pb-[16vh] md:pt-24">
+          <div className="max-w-[640px]">
+            <h1 className="font-serif font-normal text-[clamp(2.2rem,4.6vw,3.85rem)] leading-[1.14] tracking-[-0.015em] text-[#EFECE6] text-balance">
               Backing the dream that started at ten.
-            </p>
-            <p className="mt-7 sm:mt-9 max-w-[540px] font-sans font-normal text-[14px] sm:text-[15px] leading-[1.6] text-[#EFECE6]/48 text-pretty">
-              Rethinking the studio model around the filmmakers and crews behind
-              the work.
+            </h1>
+            <p className="mt-5 sm:mt-6 max-w-[580px] font-serif font-normal text-[clamp(1.25rem,2.2vw,1.85rem)] leading-[1.32] tracking-[-0.01em] text-[#EFECE6]/60 text-balance">
+              A studio built around the next generation of filmmakers and crews.
             </p>
           </div>
         </main>
